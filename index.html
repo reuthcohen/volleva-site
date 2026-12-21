@@ -449,10 +449,14 @@ try {
   // Short tag for places that mangle '#' (Instagram turns it into %23): volleva.com/?s=ig-bio
   const st = q.get('s') || q.get('src') || '';
   if (/^[a-z0-9-]{1,40}$/i.test(st)) attr.source = st.toLowerCase();
+  // Tidy the address bar once the tag is read (it stays in this visit's memory).
+  if (st && history.replaceState) { q.delete('s'); q.delete('src'); const rest = q.toString(); history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash); }
 } catch (e) {}
 const hs = (location.hash || '').slice(1);
 if (/^[a-z0-9-]{1,40}$/i.test(hs) && hs !== 'coach') attr.source = hs.toLowerCase();
 if (!attr.source && attr.utm_source) attr.source = attr.utm_source;
+// No tag at all, but opened inside Instagram's app: count it as Instagram.
+if (!attr.source && /Instagram/i.test(navigator.userAgent)) attr.source = 'instagram';
 try { sessionStorage.setItem('volleva-attr', JSON.stringify(attr)); } catch (e) {}
 
 // ---------- Sign-up links ----------

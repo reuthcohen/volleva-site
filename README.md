@@ -9,3 +9,8 @@ Static site served by GitHub Pages at https://volleva.com (see `CNAME`).
 - `media/` – images used by the page.
 
 Visitors can add a source tag to links (e.g. `https://volleva.com/#ig-bio`) or utm parameters; both are passed on to the sign-up form.
+
+Short links for social bios (they show cleanly in apps that display the URL):
+`/ig` → source `ig-bio`, `/story` → source `ig-story`. To add another, copy `ig/index.html`
+into a new folder and change the tag in its two `?s=` lines. Visitors opening the bare
+domain inside Instagram's app are counted as `instagram`.
