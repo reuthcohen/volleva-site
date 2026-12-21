@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Volleva</title>
+<meta name="claude:search" content="Volleva's early-access page for tennis and padel players: a phone video of a session becomes personal highlights and shot-by-shot insights. Sports brand page in forest green, lime and off-white, opening on a full-width tennis photo behind the headline, Relive with a padel photo and Understand with a real session summary, Evolve marked as coming soon, how it works, a section for coaches and a sign-up. English and Hebrew.">
+<meta name="description" content="Turn your tennis or padel sessions into personal highlights and shot-by-shot insights. Early access.">
+<link rel="canonical" href="https://volleva.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://volleva.com/">
+<meta property="og:title" content="Volleva · Your game. A whole new perspective.">
+<meta property="og:description" content="Turn your tennis or padel sessions into personal highlights and shot-by-shot insights. Early access.">
+<meta property="og:image" content="https://volleva.com/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1a3a2d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Outfit:wght@600&family=Inter:wght@400;500;600&family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--green:#1a3a2d;--deep:#132c22;--ball:#cdea55;--off:#f8f4ec;--paper:light-dark(#f8f4ec,#10241b);--ink:light-dark(#1a3a2d,#efeadf);--soft:light-dark(#4b5f54,#b3c2b8);--line:light-dark(#1a3a2d2e,#efeadf33);--warm:light-dark(#f1e9d8,#1f3a2e);--forest:light-dark(#1a3a2d,#f1e9d8);--forest-soft:light-dark(#3d5548,#c9d3c8);
+  --head:Manrope,Heebo,system-ui,sans-serif;--body:Inter,Heebo,system-ui,sans-serif;--arrow:"\2192"}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[lang=he]{--head:Heebo,Manrope,system-ui,sans-serif;--body:Heebo,Inter,system-ui,sans-serif;--arrow:"\2190"}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--ball);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--head);font-weight:800;margin:0;letter-spacing:-.03em}
+:root[lang=he] :is(h1,h2,h3){letter-spacing:-.01em}
+p{margin:0}
+.cap{font-size:13px;line-height:1.45;color:var(--soft);margin-top:10px}
+.cap b{font-weight:600;color:var(--ink)}
+h2{font-size:clamp(28px,3.2vw,42px);line-height:1.05}
+.copy{font-size:17px;line-height:1.6;color:var(--soft);max-width:30em;margin-top:10px}
+
+/* buttons */
+.cta{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:14px 24px;background:var(--ball);color:var(--green);font:600 17px/1.2 var(--body);text-decoration:none;border-radius:2px}
+.cta::after{content:var(--arrow);font-weight:500}
+.text{font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px;display:inline-flex;align-items:center;min-height:44px}
+.line-btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:12px 22px;border:1.5px solid currentColor;font-weight:600;text-decoration:none;border-radius:2px}
+.line-btn::after{content:var(--arrow)}
+.jump{display:inline-flex;align-items:center;margin-top:14px;padding:0;border:0;background:none;color:inherit;font:600 15px var(--body);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px;cursor:pointer;min-height:44px}
+.jump::after{content:"\00a0" var(--arrow)}
+
+/* hero */
+.hero{position:relative;background:var(--green);color:var(--off);overflow:hidden}
+.hero-media{display:none}
+.hero-in{position:relative;z-index:1}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font:600 25px/1 Outfit,Manrope,sans-serif;letter-spacing:-.01em;direction:ltr}
+.brand svg{width:38px;height:35px}.brand b{color:var(--ball)}
+.navr{display:flex;align-items:center;gap:18px;font-size:14px}
+.navr .ea{color:#c3d1c8}
+.lang{display:flex;gap:2px}
+.lang button{min-height:40px;min-width:40px;padding:4px 8px;border:0;background:none;color:#c3d1c8;font:500 14px var(--body);cursor:pointer}
+.lang button[aria-pressed=true]{color:var(--off);text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--ball);text-decoration-thickness:2px}
+.hgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"head body" "film film";gap:0 56px;align-items:end;padding:32px 0 52px}
+.hhead{grid-area:head}.hbody{grid-area:body}
+.tag{font:600 15px/1 var(--body);color:var(--ball);margin-bottom:18px;letter-spacing:.01em}
+h1{font-size:clamp(40px,5.4vw,74px);line-height:1}
+h1 span{display:block}
+h1 span+span{color:#d8e3c4}
+.lead{font-size:18px;line-height:1.55;color:#dbe4dd;max-width:30em;margin:0 0 24px}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
+.note{font-size:14px;color:#b6c6bc;margin-top:16px}
+.note+.note{margin-top:2px}
+/* hero with a background photo or video (BRAND) */
+.hero.bg .hero-media{display:block;position:absolute;inset:0;z-index:0;background:var(--deep)}
+.hero-media :is(img,video){width:100%;height:100%;object-fit:cover;object-position:var(--pos,100% 50%)}
+.hero-media picture{display:contents}
+.hero.bg .hero-media::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,#132c22e6 0%,#132c22c2 30%,#132c2252 48%,#132c2200 62%),linear-gradient(180deg,#132c2280 0,#132c2200 130px)}
+.hero.bg .hgrid{width:min(540px,54%);margin-right:auto;margin-left:0;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "body";gap:24px;align-content:center;min-height:clamp(500px,calc(90vh - 80px),700px);padding:16px 0 64px}
+:root[dir=rtl] .tag{text-align:right}
+.hero.bg h1{font-size:clamp(40px,4.9vw,68px)}
+.hero.bg .lead{color:#e9efe9}
+.hero.bg .note{color:#c9d5cd}
+.pause{position:absolute;right:24px;bottom:20px;z-index:2;min-height:40px;padding:8px 14px;border:1.5px solid #f8f4ecaa;background:#132c22b3;color:var(--off);font:600 14px var(--body);border-radius:2px;cursor:pointer}
+
+/* sections */
+section{padding:64px 0}
+.paper{background:var(--paper);color:var(--ink)}
+.dark{background:var(--green);color:var(--off)}
+.dark .cap,.dark .copy{color:#c3d1c8}
+.dark .cap b{color:var(--off)}
+.court{border-top:1.5px solid var(--line);position:relative}
+.court::before{content:"";position:absolute;left:50%;top:-1px;width:1.5px;height:14px;background:var(--line)}
+
+/* capabilities: Relive · Understand, then Evolve */
+.caps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 40px;align-items:start}
+.capcol{border-top:1.5px solid var(--ink);padding-top:18px}
+.capcol h3,.evolve h3{font-size:clamp(26px,2.6vw,34px);line-height:1.05}
+.capcol h3 small,.evolve h3 small{display:block;font:700 17px/1.3 var(--head);letter-spacing:-.01em;margin-top:6px;color:var(--soft)}
+.capcol .copy{font-size:16px;margin-top:8px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.tiles:empty{display:none}
+.tiles figure{margin:0}
+.tiles .media{aspect-ratio:4/5;background:var(--green);border-radius:2px;overflow:hidden}
+.tiles img,.tiles video{width:100%;height:100%;object-fit:cover}
+.tiles .cap{margin-top:8px}
+.tiles figure.wide{grid-column:1/-1}
+.demo.nodemo{padding:40px 0}
+.demo.nodemo .wrap{display:block}
+.demo.nodemo .how{margin-top:0;padding-top:0;border-top:0}
+.capcol .jump{margin-top:10px}
+.evolve{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:8px 40px;align-items:baseline;margin-top:44px;padding-top:20px;border-top:1.5px dashed var(--line)}
+.evolve h3{font-size:clamp(20px,1.9vw,24px);color:var(--soft)}
+.evolve h3 small{font-size:15px}
+.evolve .copy{font-size:15px;margin:0}
+.dev{font-weight:600;font-size:14px;color:var(--ink)}
+
+/* demo */
+.demo .wrap{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);grid-template-areas:"vid info" "vid ilist";gap:0 56px;align-items:start}
+.vid{grid-area:vid;align-self:center}.info{grid-area:info;align-self:end}.ilist{grid-area:ilist}
+.frame{position:relative;aspect-ratio:4/5;background:#000;border-radius:2px;overflow:hidden}
+.frame video{width:100%;height:100%;object-fit:contain}
+.soon{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;padding:28px;text-align:center;color:var(--off)}
+.soon b{font:700 21px var(--head)}.soon span{font-size:15px;color:#b6c6bc}
+.real{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:14px;font-weight:600;font-size:14px}
+.real::before{content:"";flex:none;width:9px;height:9px;background:var(--ball)}
+.chap{list-style:none;margin:22px 0 0;padding:0}
+.tl{display:grid;gap:2px;--t0:#c3d1c8;--t1:var(--off);--b0:#f8f4ec24;--b1:#f8f4ec66;--fill:var(--ball)}
+.seg{display:grid;grid-template-columns:2.2em 1fr auto;align-items:center;gap:0 12px;width:100%;min-height:50px;padding:10px 0 12px;border:0;background:none;color:var(--t0);font:500 16px/1.25 var(--body);text-align:start;cursor:pointer;position:relative}
+.seg:disabled{cursor:default}
+.seg .n{font:600 13px var(--body);letter-spacing:.04em}
+.seg .t{font:500 13px var(--body);font-variant-numeric:tabular-nums;direction:ltr}
+.seg .bar{position:absolute;inset:auto 0 0 0;height:3px;background:var(--b0);overflow:hidden}
+.seg .bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--fill)}
+:root[dir=rtl] .seg .bar i{inset:0 0 0 auto}
+.seg.done .bar{background:var(--b1)}
+.seg.on{color:var(--t1);font-weight:600}
+.seg.on .n{color:var(--ball)}
+.seg:not(:disabled):hover{color:var(--t1)}
+.how{margin-top:36px;padding-top:20px;border-top:1.5px solid #f8f4ec33}
+.how h2{margin-bottom:14px}
+.how h2{font-size:20px;letter-spacing:-.01em}
+.how ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s}
+.how li{counter-increment:s;display:flex;gap:10px;align-items:baseline;font:700 18px/1.25 var(--head);letter-spacing:-.015em}
+.how li::before{content:counter(s);font:600 14px var(--body);color:var(--ball)}
+
+/* coach */
+.coach{background:var(--warm);color:var(--forest)}
+.coach .copy{color:var(--forest-soft)}
+.coach .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);grid-template-areas:"photo head" "photo body";gap:14px 48px;align-items:start}
+.coach:not(.nophoto) h2{align-self:end}
+.coach.nophoto .wrap{grid-template-columns:minmax(0,6fr) minmax(0,6fr);grid-template-areas:"head body"}
+.coach figure{grid-area:photo;margin:0}
+.coach figure img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:2px}
+.coach h2{grid-area:head;font-size:clamp(30px,3.6vw,48px);line-height:1.04}
+.cbody{grid-area:body}
+.coach.nophoto .cbody{padding-top:6px}
+.cbody .copy:first-child{margin-top:0}
+.coach .line-btn{margin-top:24px}
+
+/* join */
+.join .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:32px 56px;align-items:end}
+.join h2{font-size:clamp(30px,3.6vw,48px);line-height:1.04;margin-bottom:24px}
+.fine{display:grid;gap:14px;font-size:15px;color:#c9d5cd;border-top:1.5px solid #f8f4ec33;padding-top:18px}
+.fine b{display:block;color:var(--off);font-weight:600;margin-bottom:2px}
+
+footer{padding:28px 0 36px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;align-items:baseline}
+.arete{font:500 15px/1.5 var(--body);color:var(--soft);max-width:30em}
+footer small{font-size:14px;color:var(--soft)}
+
+@media (max-width:900px){
+  section{padding:48px 0}
+  .hgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "body";gap:20px;padding:20px 0 44px}
+  .hero.bg{display:flex;flex-direction:column}
+  .hero.bg .navw{order:1}
+  .hero.bg>.wrap{width:100%}
+  .hero.bg .hero-media{order:2;position:relative;inset:auto;aspect-ratio:16/10}
+  .hero.bg .hero-media::after{display:none}
+  .hero.bg .hgw{order:3}
+  .hero.bg .hgrid{width:auto;min-height:0;padding:24px 0 44px;gap:20px}
+  .pause{right:16px;bottom:16px}
+  .demo .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"info" "vid" "ilist";gap:0}
+  .vid{margin-top:20px}
+  .vid{justify-self:center;width:min(100%,calc(68svh * .8))}
+  .chap{margin-top:16px}
+  .how{margin-top:28px}
+  .how ol{grid-template-columns:minmax(0,1fr);gap:10px}
+  .coach .wrap,.coach.nophoto .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "body" "photo";gap:16px}
+  .coach figure{margin-top:16px}
+  .join .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  .caps{grid-template-columns:minmax(0,1fr);gap:36px}
+  .evolve{grid-template-columns:minmax(0,1fr);margin-top:36px}
+  .tiles.one{grid-template-columns:minmax(0,1fr);max-width:340px}
+}
+@media (max-width:640px){
+  .hero.bg .hero-media{aspect-ratio:6/5}
+  .hero.bg .hero-media :is(img,video){object-position:var(--pos-m,50% 45%)}
+}
+@media (max-width:520px){
+  .wrap{padding:0 20px}
+  .lead{font-size:17px}
+  .navr .ea{display:none}
+  .copy{font-size:16px}
+}
+</style>
+</head>
+<body>
+<header class="hero" id="hero">
+  <div class="hero-media" id="film"></div>
+  <div class="wrap hero-in navw">
+    <nav>
+      <span class="brand" aria-label="volleva">
+        <svg viewBox="0 0 260 240" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="12"><path d="M6 104V6h104M254 136v98H150"/><rect x="54" y="52" width="152" height="136" stroke-width="10"/><path d="M130 52v136M54 120h152" stroke-width="10"/><circle cx="130" cy="120" r="15" fill="#cdea55" stroke="none"/></svg>
+        <span>volleva<b>.</b></span>
+      </span>
+      <div class="navr">
+        <span class="ea" data-t="pill">Early access</span>
+        <div class="lang" role="group" aria-label="Language">
+          <button id="l-en" aria-pressed="true">EN</button>
+          <button id="l-he" aria-pressed="false">עב</button>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap hero-in hgw">
+    <div class="hgrid">
+      <div class="hhead">
+        <p class="tag" dir="ltr">Play. Relive. Evolve.</p>
+        <h1 id="h1">Your game. A whole new perspective.</h1>
+      </div>
+      <div class="hbody">
+        <p class="lead" data-t="lead">Turn your tennis or padel sessions into personal highlights and shot-by-shot insights. See your game differently and discover what to work on next.</p>
+        <div class="acts">
+          <a class="cta" href="#" data-role="player" data-place="hero" data-t="ctaP">Get your first video</a>
+          <a class="text" href="#" data-role="coach" data-place="hero" data-t="ctaC">I'm a coach</a>
+        </div>
+        <p class="note" data-t="note">No special equipment. Just your phone.</p>
+        <p class="note" data-t="dm" hidden></p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="paper" aria-label="Relive, Understand, Evolve">
+    <div class="wrap">
+      <div class="caps">
+        <article class="capcol">
+          <h3><span data-t="r1">Relive</span><small data-t="r2">Your best moments</small></h3>
+          <p class="copy" data-t="r3">Get personal highlights from your session that you can keep, enjoy and share.</p>
+          <div class="tiles" id="tiles-relive"></div>
+          <button class="jump" data-ch="high" data-t="jumpH">Watch the highlights in the example</button>
+        </article>
+        <article class="capcol">
+          <h3><span data-t="u1">Understand</span><small data-t="u2">Your game, in detail</small></h3>
+          <p class="copy" data-t="u3">Replay your shots, explore what worked, and discover what to focus on in your next session.</p>
+          <div class="tiles" id="tiles-understand"></div>
+          <button class="jump" data-ch="shot" data-t="jumpS">See the shot-by-shot feedback</button>
+        </article>
+      </div>
+      <div class="evolve">
+        <h3><span data-t="e1">Evolve</span><small data-t="e2">Your progress over time</small></h3>
+        <p class="copy" data-t="e3">Compare your sessions and follow your development as a player.</p>
+        <p class="dev" data-t="e4">Coming soon · exploring with early testers</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark demo" id="demo">
+    <div class="wrap">
+      <div class="vid">
+        <div class="frame" id="frame">
+          <div class="soon" id="soon"><b data-t="soonB">Real demo video coming soon</b><span data-t="soonS">A real Volleva video from a session will play here.</span></div>
+        </div>
+      </div>
+      <div class="info">
+        <h2 data-t="demoH">See a real example</h2>
+        <p class="copy" data-t="demoP">One practice session, turned into a personal Volleva video. Pick a part to jump to it.</p>
+        <p class="real" id="demo-real"></p>
+      </div>
+      <div class="ilist">
+        <div class="tl chap" id="chips"></div>
+        <div class="how">
+          <h2 data-t="howH">How it works</h2>
+          <ol>
+            <li data-t="s1">Record your session.</li>
+            <li data-t="s2">Send your video.</li>
+            <li data-t="s3">Get your personal video back.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="paper coach nophoto" id="coach">
+    <div class="wrap">
+      <figure id="cfig" hidden><img id="cimg" alt="" loading="lazy"><figcaption class="cap" id="cap-coach"></figcaption></figure>
+      <h2 data-t="cH">Your coaching doesn't have to end on the court.</h2>
+      <div class="cbody">
+        <p class="copy" data-t="cP1">Give your students a personal video after their session, with highlights and feedback they can revisit before their next lesson.</p>
+        <p class="copy" data-t="cP2">We're inviting a small group of coaches to help shape the experience.</p>
+        <a class="line-btn" href="#" data-role="coach" data-place="coach" data-t="cCta">Join the coach pilot</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark join">
+    <div class="wrap">
+      <div>
+        <h2 data-t="jH">Be one of the first players</h2>
+        <a class="cta" href="#" data-role="player" data-place="final" data-t="ctaP">Get your first video</a>
+      </div>
+      <div class="fine">
+        <p><b data-t="eaH">Early access</b><span data-t="eaP">Volleva is in early access. We're still testing and refining the video analysis, and each video is prepared with care, so it isn't instant.</span></p>
+        <p><b data-t="pvH">Your videos stay private</b><span data-t="pvP">Videos you send are never shared publicly without your explicit permission.</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="paper court">
+  <div class="wrap">
+    <p class="arete" data-t="foot">Inspired by Arete, the pursuit of personal excellence.</p>
+    <small dir="ltr">volleva. · Instagram <a id="ig" href="https://www.instagram.com/getvolleva/">@getvolleva</a></small>
+  </div>
+</footer>
+
+<script>
+{
+// ---------- Settings: change these, nothing else ----------
+// Registration form (Tally, Google Forms...). While empty, the buttons open an Instagram DM instead.
+// Tally: add hidden fields named role, placement, source, lang, utm_source, utm_medium, utm_campaign, utm_content.
+const FORM_URL = { en: 'https://tally.so/r/5X2Bg6', he: 'https://tally.so/r/WJ0O6a' };  // one link for both languages also works: const FORM_URL = 'https://tally.so/r/...';
+const IG = 'getvolleva';
+
+// Hero background: a brand photograph or video with anonymous players (not product output).
+// Text sits on the left over a soft green shade; keep the player on the right of the frame.
+// type: 'image' or 'video' (muted loop with a pause button). src: wide (16:9 or wider).
+// srcMobile: a tighter crop around the player for phones (shown above the text, about 6:5).
+// On tablets the wide src is shown above the text at 16:10.
+// position / positionMobile: which part of the frame stays in view (CSS object-position).
+// Empty src: the top of the page is text only.
+const BRAND = { type: 'image', src: 'media/hero.jpg', srcMobile: 'media/hero-m.jpg',
+  poster: '', posterMobile: '', position: '100% 50%', positionMobile: '50% 45%',
+  alt: { en: 'A tennis player hitting a forehand on an outdoor court', he: 'שחקנית טניס מכה פורהנד במגרש פתוח' } };
+
+// Real product demo, and where each part starts (seconds). sport: 'tennis' or 'padel'.
+// Empty src (as now): the demo and its chapters are left out and only "How it works" shows in that band.
+// Set src (and poster) to a real demo video file to bring the demo section back.
+const DEMO = { src: '', poster: '', duration: 25, sport: 'tennis',
+  chapters: { orig: 0, high: 5.0, slow: 9.1, shot: 12.6, sum: 18.6 } };
+
+// Media for Relive and Understand, up to two items each, side by side. Only items with a src are shown.
+// type: 'video' (short muted loop) or 'image'. sport: 'tennis' or 'padel'.
+// real: true marks actual Volleva output (captioned "Real Volleva output"); brand: true marks a brand photo
+// (no caption), shown wide across the column with aspect (e.g. '16/9').
+const MEDIA = {
+  relive: [
+    { src: 'media/padel.jpg', type: 'image', brand: true, aspect: '16/9',
+      alt: { en: 'Two padel partners high-fiving on court', he: 'שני שותפים לפאדל עושים כיף על המגרש' } },
+    { src: '', poster: '', type: 'video', sport: 'tennis',
+      caption: { en: 'Highlights from a tennis session.', he: 'היילייטס מאימון טניס.' } },
+    { src: '', poster: '', type: 'video', sport: 'padel',
+      caption: { en: 'Highlights from a padel match.', he: 'היילייטס ממשחק פאדל.' } }
+  ],
+  understand: [
+    { src: '', poster: '', type: 'image', sport: 'padel',
+      caption: { en: 'Shot-by-shot feedback.', he: 'משוב על כל מכה.' } },
+    { src: 'media/summary.jpg', poster: '', type: 'image', sport: 'tennis', real: true,
+      caption: { en: 'Session summary.', he: 'סיכום האימון.' } }
+  ],
+  // A real photograph of a coach and player reviewing a session together. Empty: the coach section is text only.
+  coach: { src: 'media/coach.jpg', sport: 'tennis',
+    alt: { en: 'A coach and a player looking at a phone together beside a tennis court', he: 'מאמנת ושחקן מסתכלים יחד בטלפון ליד מגרש טניס' },
+    caption: { en: '', he: '' } }
+};
+// ----------------------------------------------------------
+
+const T = {
+  en: {pill: 'Early access', h1: 'Your game. A whole new perspective.',
+    lead: 'Turn your tennis or padel sessions into personal highlights and shot-by-shot insights. See your game differently and discover what to work on next.',
+    ctaP: 'Get your first video', ctaC: "I'm a coach", note: 'No special equipment. Just your phone.',
+    dm: 'Opens an Instagram message to @getvolleva.',
+    demoH: 'See a real example', demoP: 'One practice session, turned into a personal Volleva video. Pick a part to jump to it.',
+    real: 'Real Volleva output, not a mock-up', pause: 'Pause', play: 'Play',
+    jumpH: 'Watch the highlights in the example', jumpS: 'See the shot-by-shot feedback',
+    tennis: 'Tennis', padel: 'Padel',
+    soonB: 'Real demo video coming soon', soonS: 'A real Volleva video from a session will play here.',
+    orig: 'Original footage', high: 'Highlights', slow: 'Slow motion', shot: 'Shot-by-shot feedback', sum: 'Session summary',
+    r1: 'Relive', r2: 'Your best moments', r3: 'Get personal highlights from your session that you can keep, enjoy and share.',
+    u1: 'Understand', u2: 'Your game, in detail', u3: 'Replay your shots, explore what worked, and discover what to focus on in your next session.',
+    e1: 'Evolve', e2: 'Your progress over time', e3: 'Compare your sessions and follow your development as a player.', e4: 'Coming soon · exploring with early testers',
+    howH: 'How it works', s1: 'Record your session.', s2: 'Send your video.', s3: 'Get your personal video back.',
+    cH: "Your coaching doesn't have to end on the court.",
+    cP1: 'Give your students a personal video after their session, with highlights and feedback they can revisit before their next lesson.',
+    cP2: "We're inviting a small group of coaches to help shape the experience.", cCta: 'Join the coach pilot',
+    jH: 'Be one of the first players', eaH: 'Early access',
+    eaP: "Volleva is in early access. We're still testing and refining the video analysis, and each video is prepared with care, so it isn't instant.",
+    pvH: 'Your videos stay private', pvP: 'Videos you send are never shared publicly without your explicit permission.',
+    foot: 'Inspired by Arete, the pursuit of personal excellence.'},
+  he: {pill: 'גישה מוקדמת', h1: 'המשחק שלך. מנקודת מבט חדשה.',
+    lead: 'הפכו את האימונים שלכם בטניס או בפאדל להיילייטס אישיים ולתובנות על כל מכה. ראו את המשחק שלכם אחרת, וגלו על מה לעבוד בהמשך.',
+    ctaP: 'קבלו את הסרטון הראשון', ctaC: 'אני מאמן/ת', note: 'בלי ציוד מיוחד. רק הטלפון שלכם.',
+    dm: 'נפתחת הודעה באינסטגרם אל \u2068@getvolleva\u2069',
+    demoH: 'דוגמה אמיתית', demoP: 'אימון אחד, שהפך לסרטון Volleva אישי. בחרו חלק כדי לקפוץ אליו.',
+    real: 'תוצר אמיתי של Volleva, לא הדמיה', pause: 'השהיה', play: 'הפעלה',
+    jumpH: 'לצפייה בהיילייטס בדוגמה', jumpS: 'למשוב על כל מכה',
+    tennis: 'טניס', padel: 'פאדל',
+    soonB: 'סרטון הדגמה אמיתי יעלה בקרוב', soonS: 'כאן יוצג סרטון Volleva אמיתי מאימון.',
+    orig: 'הצילום המקורי', high: 'היילייטס', slow: 'הילוך איטי', shot: 'משוב על כל מכה', sum: 'סיכום האימון',
+    r1: 'לחוות מחדש', r2: 'הרגעים הכי טובים שלכם', r3: 'היילייטס אישיים מהאימון, לשמור, ליהנות ולשתף.',
+    u1: 'להבין', u2: 'המשחק שלכם, לעומק', u3: 'צפו שוב במכות, ראו מה עבד, וגלו במה להתמקד באימון הבא.',
+    e1: 'להשתפר', e2: 'ההתקדמות שלכם לאורך זמן', e3: 'השוו בין אימונים ועקבו אחרי ההתפתחות שלכם כשחקנים.', e4: 'בקרוב · בבדיקה עם הבודקים הראשונים',
+    howH: 'איך זה עובד', s1: 'מצלמים את האימון.', s2: 'שולחים את הסרטון.', s3: 'מקבלים בחזרה סרטון אישי.',
+    cH: 'האימון שלכם לא חייב להיגמר במגרש.',
+    cP1: 'תנו לתלמידים סרטון אישי אחרי האימון, עם היילייטס ומשוב שאפשר לחזור אליהם לפני השיעור הבא.',
+    cP2: 'אנחנו מזמינים קבוצה קטנה של מאמנים לעזור לעצב את החוויה.', cCta: 'הצטרפו לפיילוט המאמנים',
+    jH: 'היו מהשחקנים הראשונים', eaH: 'גישה מוקדמת',
+    eaP: 'Volleva נמצאת בגישה מוקדמת. אנחנו עדיין בודקים ומשפרים את ניתוח הווידאו, וכל סרטון מוכן בקפידה, ולכן זה לא מיידי.',
+    pvH: 'הסרטונים שלכם נשארים פרטיים', pvP: 'סרטונים שתשלחו לא יפורסמו לעולם בלי אישור מפורש מכם.',
+    foot: 'בהשראת ארטה (Arete), השאיפה למצוינות אישית.'}
+};
+const $ = id => document.getElementById(id);
+let lang = 'en';
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const small = matchMedia('(max-width: 640px)').matches;
+
+// ---------- Tracking hooks (not sent anywhere yet) ----------
+// Every event goes to window.dataLayer and fires a "volleva:track" DOM event.
+// Nothing leaves the page until an analytics tool is connected where this page is hosted.
+window.dataLayer = window.dataLayer || [];
+function track(event, props = {}) {
+  const e = { event, ...props, lang, source: attr.source || '', ts: new Date().toISOString() };
+  window.dataLayer.push(e);
+  window.dispatchEvent(new CustomEvent('volleva:track', { detail: e }));
+}
+
+// ---------- Where the visitor came from ----------
+// Query strings (utm_*) are read when the page is hosted somewhere that passes them.
+// On claude.ai only a plain #name reaches the page, so a link like ...#ig-bio sets source=ig-bio.
+const attr = {};
+try { Object.assign(attr, JSON.parse(sessionStorage.getItem('volleva-attr') || '{}')); } catch (e) {}
+try {
+  const q = new URLSearchParams(location.search);
+  for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) if (q.get(k)) attr[k] = q.get(k).slice(0, 80);
+} catch (e) {}
+const hs = (location.hash || '').slice(1);
+if (/^[a-z0-9-]{1,40}$/i.test(hs) && hs !== 'coach') attr.source = hs.toLowerCase();
+if (!attr.source && attr.utm_source) attr.source = attr.utm_source;
+try { sessionStorage.setItem('volleva-attr', JSON.stringify(attr)); } catch (e) {}
+
+// ---------- Sign-up links ----------
+const formBase = () => typeof FORM_URL === 'string' ? FORM_URL : (FORM_URL[lang] || FORM_URL.en || FORM_URL.he || '');
+function joinHref(role, place) {
+  if (!formBase()) return `https://ig.me/m/${IG}`;
+  try {
+    const u = new URL(formBase());
+    const p = { role, placement: place, lang, source: attr.source || 'direct',
+      utm_source: attr.utm_source || attr.source || 'volleva_landing', utm_medium: attr.utm_medium || '', utm_campaign: attr.utm_campaign || 'early_access_7day',
+      utm_content: attr.utm_content || `${role}_${place}`, utm_term: attr.utm_term || '' };
+    for (const [k, v] of Object.entries(p)) if (v) u.searchParams.set(k, v);
+    return u.toString();
+  } catch (e) { return formBase(); }
+}
+function wireLinks() {
+  document.querySelectorAll('a[data-role]').forEach(a => {
+    a.href = joinHref(a.dataset.role, a.dataset.place);
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+  document.querySelector('[data-t=dm]').hidden = !!formBase();
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-role]');
+  if (!a) return;
+  a.href = joinHref(a.dataset.role, a.dataset.place);
+  const props = { role: a.dataset.role, placement: a.dataset.place };
+  track(a.dataset.role === 'coach' ? 'coach_cta_click' : 'player_cta_click', props);
+  track(formBase() ? 'form_click' : 'dm_click', props);
+});
+
+// ---------- Looping muted video (brand film and media slots) ----------
+// Plays only while on screen; under reduced motion it waits for the visitor.
+function loopVideo(src, poster, label) {
+  const v = document.createElement('video');
+  v.src = src; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'metadata';
+  v.setAttribute('playsinline', ''); v.setAttribute('aria-label', label);
+  if (poster) v.poster = poster;
+  if (calm) v.controls = true;
+  else if ('IntersectionObserver' in window) {
+    new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }), { threshold: .25 }).observe(v);
+  } else { v.autoplay = true; }
+  return v;
+}
+
+// ---------- Brand film (top of page) ----------
+// Atmosphere only, with a pause button. It is not counted as a demo play.
+let film = null, pauseBtn = null;
+function filmLabel() { if (pauseBtn) pauseBtn.textContent = T[lang][film.paused ? 'play' : 'pause']; }
+let brandImg = null;
+if (BRAND.src) {
+  const box = $('film');
+  if (BRAND.position) box.style.setProperty('--pos', BRAND.position);
+  if (BRAND.positionMobile) box.style.setProperty('--pos-m', BRAND.positionMobile);
+  if (BRAND.type === 'image') {
+    const pic = document.createElement('picture');
+    if (BRAND.srcMobile) { const so = document.createElement('source'); so.media = '(max-width: 640px)'; so.srcset = BRAND.srcMobile; pic.appendChild(so); }
+    brandImg = document.createElement('img'); brandImg.src = BRAND.src; brandImg.alt = ''; brandImg.fetchPriority = 'high';
+    pic.appendChild(brandImg); box.appendChild(pic);
+  } else {
+    const mob = small && BRAND.srcMobile;
+    film = loopVideo(mob ? BRAND.srcMobile : BRAND.src, mob ? (BRAND.posterMobile || BRAND.poster) : BRAND.poster, 'Volleva brand film');
+    box.appendChild(film);
+    if (!calm) {
+      pauseBtn = document.createElement('button'); pauseBtn.className = 'pause';
+      pauseBtn.addEventListener('click', () => { film.paused ? film.play().catch(() => {}) : film.pause(); });
+      film.addEventListener('play', filmLabel); film.addEventListener('pause', filmLabel);
+      box.appendChild(pauseBtn);
+    }
+  }
+  $('hero').classList.add('bg');
+}
+
+// ---------- Demo video + chapters ----------
+// The demo waits for the visitor. "demo_play" is counted once, the first time it plays;
+// "demo_chapter" each time a part is picked (from the chapter list or a section link).
+const CH = ['orig', 'high', 'slow', 'shot', 'sum'];
+let video = null, played = false;
+const starts = () => CH.map(k => DEMO.chapters[k]);
+const ends = () => CH.map((k, i) => { const n = CH.slice(i + 1).map(c => DEMO.chapters[c]).find(t => t != null); return n ?? DEMO.duration; });
+const mmss = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+function userPlay(how) { if (!played) { played = true; track('demo_play', { how }); } }
+function goChapter(k, from) {
+  const t = DEMO.chapters[k];
+  if (!video || t == null) return;
+  video.currentTime = t; video.play().catch(() => {});
+  userPlay(from === 'timeline' ? 'chapter' : from); track('demo_chapter', { chapter: k, from });
+}
+function drawChips() {
+  const box = $('chips');
+  if (!box) return;
+  box.textContent = '';
+  const s = starts();
+  CH.forEach((k, i) => {
+    const b = document.createElement('button');
+    b.className = 'seg';
+    const t = s[i];
+    const n = document.createElement('span'); n.className = 'n'; n.textContent = String(i + 1).padStart(2, '0');
+    const name = document.createElement('span'); name.textContent = T[lang][k];
+    const time = document.createElement('span'); time.className = 't'; time.textContent = t == null ? '' : mmss(t);
+    const bar = document.createElement('span'); bar.className = 'bar'; bar.appendChild(document.createElement('i'));
+    b.append(n, name, time, bar);
+    b.disabled = !video || t == null;
+    b.addEventListener('click', () => goChapter(k, 'timeline'));
+    box.appendChild(b);
+  });
+  paint();
+}
+function paint() {
+  if (!video) return;
+  const s = starts(), en = ends(), now = video.currentTime;
+  [...$('chips').children].forEach((b, i) => {
+    if (s[i] == null) return;
+    const on = now >= s[i] && now < en[i], done = now >= en[i];
+    b.classList.toggle('on', on); b.classList.toggle('done', done);
+    b.querySelector('i').style.width = on ? `${Math.min(100, (now - s[i]) / (en[i] - s[i]) * 100)}%` : '0%';
+  });
+}
+if (!DEMO.src) {
+  $('demo').classList.add('nodemo');
+  for (const el of document.querySelectorAll('#demo .vid, #demo .info, #chips')) el.remove();
+}
+if (DEMO.src) {
+  video = document.createElement('video');
+  video.src = DEMO.src; video.playsInline = true; video.controls = true; video.preload = 'metadata';
+  video.setAttribute('playsinline', ''); video.setAttribute('aria-label', 'Volleva demo video');
+  if (DEMO.poster) video.poster = DEMO.poster;
+  video.addEventListener('timeupdate', paint);
+  video.addEventListener('play', () => userPlay('controls'));
+  $('soon').remove();
+  $('frame').appendChild(video);
+}
+function jumpTo(ch) {
+  $('demo').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+  goChapter(ch, 'section');
+}
+
+// ---------- Media slots ----------
+const sportName = s => (s && T[lang][s]) || '';
+function capText(el, cfg) {
+  el.textContent = '';
+  if (!cfg.src) return;
+  const b = document.createElement('b');
+  b.textContent = T[lang].real.split(',')[0] + (cfg.sport ? ` · ${sportName(cfg.sport)}` : '');
+  el.append(b, document.createTextNode(cfg.caption && cfg.caption[lang] ? ` ${cfg.caption[lang]}` : ''));
+}
+function drawTiles(name) {
+  const box = $('tiles-' + name);
+  box.textContent = '';
+  MEDIA[name].filter(m => m.src).forEach(m => {
+    const f = document.createElement('figure');
+    const media = document.createElement('div'); media.className = 'media';
+    if (m.type === 'video') media.appendChild(loopVideo(m.src, m.poster, `Volleva ${name}`));
+    else { const i = document.createElement('img'); i.src = m.src; i.alt = ''; i.loading = 'lazy'; media.appendChild(i); }
+    const c = document.createElement('figcaption'); c.className = 'cap';
+    if (m.aspect) { f.classList.add('wide'); media.style.aspectRatio = m.aspect; }
+    f.append(media, c); f._cfg = m;
+    box.appendChild(f);
+  });
+  box.classList.toggle('one', box.children.length === 1 && !box.querySelector('.wide'));
+}
+function labelSlots() {
+  for (const name of ['relive', 'understand'])
+    for (const f of $('tiles-' + name).children) {
+      const m = f._cfg, c = f.querySelector('figcaption');
+      if (m.brand) { c.textContent = ''; c.hidden = true; } else capText(c, m);
+      f.querySelector('img') && (f.querySelector('img').alt = (m.alt && m.alt[lang]) || '');
+    }
+  document.querySelectorAll('.jump').forEach(b => { b.hidden = !DEMO.src; });
+  if (MEDIA.coach.src) { $('cimg').alt = MEDIA.coach.alt[lang] || ''; $('cap-coach').textContent = (MEDIA.coach.caption && MEDIA.coach.caption[lang]) || ''; }
+  if (brandImg) brandImg.alt = (BRAND.alt && BRAND.alt[lang]) || '';
+  const r = $('demo-real'); if (r) r.textContent = DEMO.src ? T[lang].real + (DEMO.sport ? ` · ${sportName(DEMO.sport)}` : '') : '';
+  if (r) r.hidden = !DEMO.src;
+}
+drawTiles('relive'); drawTiles('understand');
+document.querySelectorAll('.jump').forEach(b => b.addEventListener('click', () => jumpTo(b.dataset.ch)));
+
+// ---------- Coach photo ----------
+if (MEDIA.coach.src) {
+  $('cimg').src = MEDIA.coach.src; $('cfig').hidden = false; $('coach').classList.remove('nophoto');
+}
+
+// ---------- Language ----------
+function setLang(l) {
+  lang = l;
+  try { localStorage.setItem('volleva-lang', l); } catch (e) {}
+  document.documentElement.lang = l;
+  document.documentElement.dir = l === 'he' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-t]').forEach(e => { e.textContent = T[l][e.dataset.t]; });
+  const h1 = $('h1'); h1.textContent = '';
+  T[l].h1.split(/(?<=\.)\s+/).forEach(p => { const s = document.createElement('span'); s.textContent = p; h1.appendChild(s); });
+  $('l-en').setAttribute('aria-pressed', l === 'en'); $('l-he').setAttribute('aria-pressed', l === 'he');
+  drawChips(); wireLinks(); labelSlots(); if (film) filmLabel();
+}
+$('l-en').addEventListener('click', () => { setLang('en'); track('language', { to: 'en' }); });
+$('l-he').addEventListener('click', () => { setLang('he'); track('language', { to: 'he' }); });
+let start = 'en';
+try { start = localStorage.getItem('volleva-lang') || ((navigator.language || '').startsWith('he') ? 'he' : 'en'); } catch (e) {}
+setLang(start);
+track('page_view', { utm_source: attr.utm_source || '', utm_campaign: attr.utm_campaign || '' });
+}
+</script>
+</body>
+</html>
