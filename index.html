@@ -335,6 +335,9 @@ footer small{font-size:14px;color:var(--soft)}
 // Tally: add hidden fields named role, placement, source, lang, utm_source, utm_medium, utm_campaign, utm_content.
 const FORM_URL = { en: 'https://tally.so/r/5X2Bg6', he: 'https://tally.so/r/WJ0O6a' };  // one link for both languages also works: const FORM_URL = 'https://tally.so/r/...';
 const IG = 'getvolleva';
+// Visit analytics, cookie-free: Umami Cloud (cloud.umami.is). Paste the site's Website ID here.
+// Empty: nothing is sent anywhere.
+const ANALYTICS = { umami: '' };
 
 // Hero background: a brand photograph or video with anonymous players (not product output).
 // Text sits on the left over a soft green shade; keep the player on the right of the frame.
@@ -428,14 +431,29 @@ let lang = 'en';
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const small = matchMedia('(max-width: 640px)').matches;
 
-// ---------- Tracking hooks (not sent anywhere yet) ----------
+// ---------- Tracking ----------
 // Every event goes to window.dataLayer and fires a "volleva:track" DOM event.
-// Nothing leaves the page until an analytics tool is connected where this page is hosted.
+// With ANALYTICS.umami set, each event also goes to Umami with its details (role, placement, lang, source...).
 window.dataLayer = window.dataLayer || [];
 function track(event, props = {}) {
   const e = { event, ...props, lang, source: attr.source || '', ts: new Date().toISOString() };
   window.dataLayer.push(e);
   window.dispatchEvent(new CustomEvent('volleva:track', { detail: e }));
+  sendOut(e);
+}
+const outQ = [];
+function sendOut(e) {
+  if (!ANALYTICS.umami) return;
+  const data = {};
+  for (const [k, v] of Object.entries(e)) if (k !== 'event' && k !== 'ts' && v !== '' && v != null) data[k] = String(v).slice(0, 80);
+  const go = () => { try { window.umami.track(e.event, data); } catch (err) {} };
+  window.umami && window.umami.track ? go() : outQ.push(go);
+}
+if (ANALYTICS.umami) {
+  const sc = document.createElement('script');
+  sc.defer = true; sc.src = 'https://cloud.umami.is/script.js'; sc.dataset.websiteId = ANALYTICS.umami;
+  sc.onload = () => { while (outQ.length) outQ.shift()(); };
+  document.head.appendChild(sc);
 }
 
 // ---------- Where the visitor came from ----------
